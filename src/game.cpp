@@ -68,46 +68,46 @@ bool Game::check_key()
 
 void Game::game_loop()
 {
-	food1.food_loop(LOOPTIME, 4800);
-	food2.food_loop(LOOPTIME, 17400);
-	Sleep(LOOPTIME);
+    food1.food_loop(LOOPTIME, 4800);
+    food2.food_loop(LOOPTIME, 17400);
+    Sleep(LOOPTIME);
 }
 
 bool Game::move_snake(Snake& snake, int key)
 {
-	if(!snake.getAlive())
+    if(!snake.getAlive())
         return false;
-	snake.move(key);
-	return true;
+    snake.move(key);
+    return true;
 }
 
 void Game::npc_action(Snake& snake, int total_time, int gap_time)
 {
     if((total_time % snake.getSpeed()) == 0)
-	{
-		static int npc_time = 0;
-		if(!move_snake(snake, key_auto(npc1))
+    {
+        static int npc_time = 0;
+        if(!move_snake(snake, key_auto(npc1))
         && snake.onceSpawned())
-		{
-			npc_time += snake.getSpeed();
-			if(!snake.getTransformed())
-			{
-				transform(&snake, &food3);
-				snake.setTransformed(true);
-			}
-		}
-		if(npc_time >= gap_time && snake.getTransformed())
-		{
-			npc_time = 0;
-			snake.init_random();
-			snake.setTransformed(false);
-		}
-	}
-	if(!snake.onceSpawned() && total_time >= SPAWNTIME1)
-	{
-		snake.setSpawned(true);
-		snake.init_random();
-	}
+        {
+            npc_time += snake.getSpeed();
+            if(!snake.getTransformed())
+            {
+                transform(&snake, &food3);
+                snake.setTransformed(true);
+            }
+        }
+        if(npc_time >= gap_time && snake.getTransformed())
+        {
+            npc_time = 0;
+            snake.init_random();
+            snake.setTransformed(false);
+        }
+    }
+    if(!snake.onceSpawned() && total_time >= SPAWNTIME1)
+    {
+        snake.setSpawned(true);
+        snake.init_random();
+    }
 }
 
 void Game::store_score(int score)
@@ -152,27 +152,27 @@ bool Game::menu_anime()
 
 void Game::gaming()
 {
-	srand((unsigned int)time(NULL));
-	unsigned int total_time = 0;
-	while(true)
-	{
+    srand((unsigned int)time(NULL));
+    unsigned int total_time = 0;
+    while(true)
+    {
         if(paused)
         {
             key_input(player);
             Sleep(LOOPTIME);
             continue;
         }
-		total_time += LOOPTIME;
-		if((total_time % player.getSpeed()) == 0)
+        total_time += LOOPTIME;
+        if((total_time % player.getSpeed()) == 0)
             if(!move_snake(player, key_input(player)))
             {
                 store_score(player.getScore_total());
                 map.printOver();
                 break;
             }
-		npc_action(npc1, total_time, GAPTIME);
+        npc_action(npc1, total_time, GAPTIME);
         game_loop();
-	}
+    }
 }
 
 int Game::key_input(Snake& snake)
@@ -181,8 +181,8 @@ int Game::key_input(Snake& snake)
     snake.speed_up(shift_pressed && snake.canSpeed_up());
     int this_key {};
     int pre_key = snake.getPre_key();
-	if(_kbhit())
-	{
+    if(_kbhit())
+    {
         fflush(stdin);
         int ch1 = _getch();
         if(ch1 == 0 || ch1 == 224)  // Direction keys.
@@ -216,7 +216,7 @@ int Game::key_input(Snake& snake)
             }
         }
     }
-	// Direction can't be exactly opposite.
+    // Direction can't be exactly opposite.
     if(snake.getLen() > 1)
     {
         if(pre_key == UP && this_key == DOWN)	this_key = UP;
@@ -344,11 +344,11 @@ int Game::key_auto(Snake& snake)  // Deepseek.
 
 void Game::transform(Snake* snake, Food* food)
 {
-	for(int i = 1; i < snake->getLen(); i++)
-	{
-		Snake::setSnake(snake->getX()[i], snake->getY()[i], nullptr);
-		food->create_as_snake_dies(snake->getX()[i], snake->getY()[i]);
-	}
-	Snake::setSnake(snake->get_x_tail(), snake->get_y_tail(), nullptr);
-	food->create_as_snake_dies(snake->get_x_tail(), snake->get_y_tail());
+    for(int i = 1; i < snake->getLen(); i++)
+    {
+        Snake::setSnake(snake->getX()[i], snake->getY()[i], nullptr);
+        food->create_as_snake_dies(snake->getX()[i], snake->getY()[i]);
+    }
+    Snake::setSnake(snake->get_x_tail(), snake->get_y_tail(), nullptr);
+    food->create_as_snake_dies(snake->get_x_tail(), snake->get_y_tail());
 }
